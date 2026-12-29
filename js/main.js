@@ -1,28 +1,8 @@
 (() => {
-  const root = document.documentElement;
-  const themeButton = document.getElementById('theme-toggle');
   const menuButton = document.getElementById('mobile-menu-button');
   const nav = document.getElementById('main-nav');
   const year = document.getElementById('current-year');
   const whatsappCard = document.getElementById('whatsapp-card');
-
-  const setTheme = (theme) => {
-    root.dataset.theme = theme;
-    try { localStorage.setItem('johanna-theme', theme); } catch (_) { /* La página sigue funcionando sin almacenamiento. */ }
-    const nextLabel = theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
-    themeButton?.setAttribute('aria-label', nextLabel);
-    themeButton?.setAttribute('title', nextLabel);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101b25' : '#f4f7fb');
-  };
-
-  let savedTheme = null;
-  try { savedTheme = localStorage.getItem('johanna-theme'); } catch (_) { /* Ignorar bloqueo de almacenamiento. */ }
-  const systemPrefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-  setTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
-
-  themeButton?.addEventListener('click', () => {
-    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-  });
 
   menuButton?.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('is-open');

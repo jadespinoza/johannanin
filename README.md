@@ -5,8 +5,8 @@ Sitio web estático, adaptable a móviles, tabletas y computadoras. Construido c
 ## Estructura
 
 - `index.html`: contenido, metadatos SEO y datos estructurados.
-- `css/styles.css`: diseño responsive y temas claro/oscuro.
-- `js/main.js`: navegación móvil, tema, WhatsApp opcional y galería de documentos.
+- `css/styles.css`: diseño responsive con tema claro fijo.
+- `js/main.js`: navegación móvil, WhatsApp opcional y galería de documentos.
 - `js/site-config.js`: configuración de WhatsApp.
 - `assets/images/`: fotografías y afiche proporcionados.
 - `assets/certificates/`: carpeta para diplomas y certificados autorizados.
@@ -29,7 +29,7 @@ Coloca los archivos autorizados dentro de `assets/certificates/` y registra cada
 
 ## Tema visual
 
-El botón sol/luna cambia entre modo claro y oscuro y recuerda la selección del visitante. La primera visita respeta la preferencia del sistema operativo.
+La web utiliza únicamente el tema claro. El selector de tema fue retirado y la apariencia no cambia según la preferencia oscura del dispositivo.
 
 ## WhatsApp
 
