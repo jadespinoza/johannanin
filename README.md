@@ -1,51 +1,42 @@
 # Página personal — Johanna Nin Cavallo
 
-Sitio web estático, adaptable a móviles, tabletas y computadoras. Está construido con HTML, CSS y JavaScript nativo; no requiere instalación de dependencias ni servidor especial.
+Sitio web estático, adaptable a móviles, tabletas y computadoras. Construido con HTML, CSS y JavaScript nativo, sin dependencias de compilación.
 
-## Archivos
+## Estructura
 
-- `index.html`: estructura y contenido de la página.
-- `css/styles.css`: estilos, diseño adaptable y temas claro/oscuro.
-- `js/main.js`: selector de tema, menú móvil y comportamiento de contacto.
-- `js/site-config.js`: configuración editable de WhatsApp.
-- `assets/images/`: fotografías y afiche compartidos para esta página.
-- `assets/favicon.svg`: icono del sitio.
+- `index.html`: contenido, metadatos SEO y datos estructurados.
+- `css/styles.css`: diseño responsive y temas claro/oscuro.
+- `js/main.js`: navegación móvil, tema, WhatsApp opcional y galería de documentos.
+- `js/site-config.js`: configuración de WhatsApp.
+- `assets/images/`: fotografías y afiche proporcionados.
+- `assets/certificates/`: carpeta para diplomas y certificados autorizados.
+- `data/certificates.json`: catálogo de documentos públicos.
+- `robots.txt` y `sitemap.xml`: descubrimiento por buscadores.
+- `SEO-GOOGLE.md`: pasos de Search Console y futura migración al dominio propio.
 
-## Ver la página
+## Jerarquía pública del perfil
 
-Abre `index.html` directamente en un navegador. También puedes subir toda la carpeta `johanna-nin-web` a un alojamiento estático.
+1. FUNIJOCRIS — presidenta y compromiso social.
+2. Movimiento ECO — presidenta y acción comunitaria.
+3. Jonin Beauty Center / Jonin Beauty & Stetic — emprendimiento personal e independiente.
+4. Formación, trayectoria profesional y educación ciudadana.
 
-## Publicación
+La presentación diferencia el trabajo institucional de FUNIJOCRIS y Movimiento ECO de la actividad emprendedora personal.
 
-La carpeta puede publicarse en GitHub Pages, Netlify, Vercel o cualquier hosting que sirva archivos estáticos. Mantén la estructura de carpetas y publica el contenido completo de `johanna-nin-web`.
+## Diplomas y certificados
 
-## Cambiar el tema
+Coloca los archivos autorizados dentro de `assets/certificates/` y registra cada documento en `data/certificates.json`. Consulta `assets/certificates/README.md` para el formato. No se han agregado diplomas ficticios: la sección se mantiene vacía hasta que se proporcionen documentos reales. Revisa los datos personales que puedan aparecer en los certificados antes de hacerlos públicos.
 
-El botón con el icono de sol/luna, en el encabezado, alterna entre tema claro y oscuro. La preferencia queda guardada en el navegador del visitante. En la primera visita se respeta la preferencia del sistema operativo.
+## Tema visual
 
-## Habilitar WhatsApp cuando se confirme
+El botón sol/luna cambia entre modo claro y oscuro y recuerda la selección del visitante. La primera visita respeta la preferencia del sistema operativo.
 
-Abre `js/site-config.js` y cambia:
+## WhatsApp
 
-```js
-whatsapp: {
-  enabled: false,
-  url: "https://whatsapp.com/channel/0029Vb8vc2NG3R3rSU0iWY2w",
-  label: "Canal de WhatsApp"
-}
-```
+El enlace de WhatsApp sigue desactivado en `js/site-config.js` hasta que Johanna confirme si desea publicar ese canal o un contacto personal.
 
-Por `enabled: true` cuando Johanna confirme que ese es el canal que desea publicar. Si prefiere un número personal o un enlace diferente, reemplaza también el valor de `url`.
+## SEO e indexación
 
-## Revisiones recomendadas antes de publicar
+La web tiene metadatos para buscadores y redes, canonical, datos estructurados de Persona y Organizaciones, `robots.txt` y `sitemap.xml`. Sigue los pasos de `SEO-GOOGLE.md` para verificar la propiedad y solicitar rastreo desde Google Search Console. El rastreo o la indexación no pueden garantizarse.
 
-1. Confirmar el nombre público y el enlace definitivo de cada cuenta social.
-2. Confirmar las denominaciones exactas de títulos, estudios en curso y certificaciones. La página utiliza formulaciones generales donde los documentos presentan datos que deben validarse.
-3. Confirmar que Johanna desea presentar públicamente su aspiración a regidora y el contenido de educación ciudadana.
-4. Confirmar el permiso para utilizar las fotografías y el afiche proporcionados.
-5. Confirmar el canal o número de WhatsApp antes de activarlo.
-6. Revisar los textos de biografía y trayectoria con Johanna antes de hacer la web pública.
-
-## Nota de contenido
-
-El texto diferencia las actividades de FUNIJOCRIS de la participación ciudadana y de la aspiración política. Evita atribuir a una futura gestión municipal los programas realizados por la fundación.
+La canonical actual es `https://johannanin.vercel.app/`. Cuando el dominio `johannanin.com` esté conectado y operativo, actualiza coordinadamente todas las referencias descritas en `SEO-GOOGLE.md` y configura el redireccionamiento permanente en Vercel.

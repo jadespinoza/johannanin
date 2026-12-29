@@ -52,4 +52,44 @@
     link.querySelector('strong').textContent = whatsapp.label || 'WhatsApp';
     whatsappCard.replaceWith(link);
   }
+
+  // Render only certificates explicitly listed in data/certificates.json.
+  const certificateGallery = document.getElementById('certificate-gallery');
+  if (certificateGallery) {
+    fetch('data/certificates.json')
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error('No se pudo leer el catálogo.')))
+      .then((data) => {
+        const certificates = Array.isArray(data.certificates) ? data.certificates : [];
+        if (!certificates.length) return;
+        certificateGallery.replaceChildren();
+        certificates.forEach((certificate) => {
+          const file = typeof certificate.file === 'string' ? certificate.file : '';
+          const isSafeFile = /^assets\/certificates\/[a-zA-Z0-9._-]+\.(pdf|png|jpe?g|webp)$/i.test(file) && !file.includes('..');
+          if (!isSafeFile || typeof certificate.title !== 'string' || !certificate.title.trim()) return;
+
+          const link = document.createElement('a');
+          link.className = 'certificate-card';
+          link.href = file;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          const icon = document.createElement('span');
+          icon.className = 'certificate-file-icon';
+          icon.textContent = file.toLowerCase().endsWith('.pdf') ? 'PDF' : 'IMG';
+          const meta = document.createElement('span');
+          meta.className = 'certificate-meta';
+          const title = document.createElement('strong');
+          title.textContent = certificate.title;
+          const detail = document.createElement('small');
+          detail.textContent = [certificate.institution, certificate.year].filter(Boolean).join(' · ') || 'Documento de formación';
+          meta.append(title, detail);
+          link.append(icon, meta);
+          certificateGallery.append(link);
+        });
+        if (!certificateGallery.children.length) {
+          certificateGallery.innerHTML = '<p class="certificates-empty">No hay documentos públicos disponibles en este momento.</p>';
+        }
+      })
+      .catch(() => { /* La página y el resto de su contenido siguen disponibles. */ });
+  }
+
 })();
